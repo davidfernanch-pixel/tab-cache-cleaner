@@ -7,6 +7,7 @@
 
 chrome.devtools.panels.create(
   'Cache Cleaner',
-  '../icons/icon32.png',
-  'panel.html'
+  // rutas desde la RAÍZ de la extensión, no desde devtools/ (v1.11.1)
+  'icons/icon32.png',
+  'devtools/panel.html'
 );
