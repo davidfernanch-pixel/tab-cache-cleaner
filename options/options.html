@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tab Cache Cleaner · Centro de control</title>
+  <link rel="stylesheet" href="options.css" />
+  <link rel="stylesheet" href="../info.css" />
+  <link rel="stylesheet" href="../ui.css" />
+</head>
+<body>
+  <!-- ============ Barra superior ============ -->
+  <header class="topbar">
+    <img src="../icons/icon32.png" class="logo" alt="logo" />
+    <div class="tb-txt">
+      <h1>Tab Cache Cleaner</h1>
+      <span>Centro de control</span>
+    </div>
+    <span class="ver">v1.11.0</span>
+  </header>
+
+  <!-- ============ Navegación de pestañas ============ -->
+  <nav class="tabs" role="tablist" aria-label="Secciones">
+    <button class="tab active" data-tab="panel" role="tab" aria-selected="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19.5 3 12 10.5" />
+        <path d="M16.5 3.8 20.2 7.5" />
+        <path d="M10.2 12.3 5 14l-1.5 1.5 5 5L10 19l1.7-5.2" />
+        <path d="M3.5 15.5 8.5 20.5" />
+      </svg>
+      Panel
+    </button>
+    <button class="tab" data-tab="configuracion" role="tab" aria-selected="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3" />
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+      </svg>
+      Configuraci&oacute;n
+    </button>
+    <button class="tab" data-tab="atajos" role="tab" aria-selected="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="6" width="20" height="12" rx="2" />
+        <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6" />
+      </svg>
+      Atajos
+    </button>
+    <button class="tab" data-tab="pestanas" role="tab" aria-selected="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="5" rx="1.5" />
+        <rect x="3" y="12" width="18" height="5" rx="1.5" />
+        <path d="M7 6.5h.01" />
+        <path d="M7 14.5h.01" />
+      </svg>
+      Pesta&ntilde;as
+    </button>
+  </nav>
+
+  <main class="wrap">
+    <!-- ==================================================
+         PESTAÑA 1 · PANEL
+         ================================================== -->
+    <section id="tab-panel" class="tabpane">
+      <section class="hero">
+        <div class="hero-txt">
+          <h2>Todas las funciones, en grande y explicadas</h2>
+          <p>
+            Esto es lo mismo que hace el popup, pero a pantalla completa y con m&aacute;s opciones:
+            perfiles por sitio, gestor de auto-refresh, historial completo y un glosario para
+            entender exactamente qu&eacute; borra cada casilla.
+          </p>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <b id="stat-clean">0</b>
+            <span>limpiezas<br />totales</span>
+          </div>
+          <div class="stat">
+            <b id="stat-presets">0</b>
+            <span>perfiles<br />guardados</span>
+          </div>
+          <div class="stat">
+            <b id="stat-auto">0</b>
+            <span>auto-refresh<br />activos</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pestaña objetivo -->
+      <section class="panel target-panel">
+        <div class="sec-head">
+          <span class="chip chip-lav">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M12 3v3" /><path d="M12 18v3" /><path d="M3 12h3" /><path d="M18 12h3" />
+              <circle cx="12" cy="12" r="4" />
+            </svg>
+          </span>
+          <div class="sec-txt">
+            <div class="sec-title">Pesta&ntilde;a objetivo</div>
+            <div class="sec-desc">
+              El hard reload y el auto-refresh se aplican a esta pesta&ntilde;a. La limpieza usa el
+              origen que escribas abajo (normalmente el mismo).
+            </div>
+          </div>
+        </div>
+        <select id="target-tab" class="target-select" size="1"></select>
+      </section>
+
+      <div class="grid">
+        <!-- ============ Columna principal ============ -->
+        <div class="col">
+          <!-- Limpieza -->
+          <section class="panel">
+            <div class="sec-head">
+              <span class="chip chip-mint">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19.5 3 12 10.5" />
+                  <path d="M16.5 3.8 20.2 7.5" />
+                  <path d="M10.2 12.3 5 14l-1.5 1.5 5 5L10 19l1.7-5.2" />
+                  <path d="M3.5 15.5 8.5 20.5" />
+                </svg>
+              </span>
+              <div class="sec-txt">
+                <div class="sec-title">Limpieza por sitio
+                  <button class="info-btn" type="button" aria-label="M&aacute;s informaci&oacute;n sobre el concepto de origen"
+                          data-info-title="&iquest;Qu&eacute; es un origen? &middot; Comodines"
+                          data-info="Se limpia SOLO el origen exacto que aparece en el campo (esquema + dominio + puerto): http://localhost:3000 y http://localhost:5173 son or&iacute;genes distintos e independientes. Desde v1.6 admite comodines: localhost:* limpia todos los puertos de localhost abiertos ahora mismo y *.midominio.com el dominio y sus subdominios. El patr&oacute;n se resuelve contra las pesta&ntilde;as abiertas, as&iacute; que nunca se limpia m&aacute;s de la cuenta.">i</button>
+                </div>
+                <div class="sec-desc">
+                  Borra datos <b>solo del origen escrito</b> (dominio + puerto, p. ej.
+                  <code>http://localhost:3000</code>). Admite comodines: <code>localhost:*</code> o
+                  <code>*.midominio.com</code>. Nada m&aacute;s del navegador se toca.
+                </div>
+              </div>
+            </div>
+
+            <div class="site-row big">
+              <img id="favicon" class="favicon hidden" alt="" />
+              <input id="origin" class="origin-input" type="text" spellcheck="false"
+                     placeholder="http://localhost:3000 &middot; admite localhost:* y *.dominio.com" />
+            </div>
+            <div id="site-note" class="site-note hidden"></div>
+            <div id="preset-chip" class="preset-chip hidden">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+              Perfil guardado aplicado a estas casillas
+            </div>
+
+            <div class="checks">
+              <div class="check-line">
+                <label class="check">
+                  <input type="checkbox" id="opt-cache" />
+                  <span class="check-txt"><b>Cach&eacute; HTTP</b>
+                    <em>Im&aacute;genes, JS y CSS que Chrome guard&oacute; al visitar la web. Borrarla obliga a descargar todo de nuevo: es lo que suele arreglar &laquo;no veo mi cambio&raquo;.</em></span>
+                </label>
+                <button class="info-btn" type="button" aria-label="M&aacute;s informaci&oacute;n sobre la cach&eacute; HTTP"
+                        data-info-title="Cach&eacute; HTTP"
+                        data-info="Copias de im&aacute;genes, JS y CSS que Chrome guarda al cargar la web. Al borrarla, la siguiente visita descarga todo de nuevo: es lo que arregla el cl&aacute;sico &laquo;no veo mi cambio&raquo;. Se limpia solo del origen indicado; el resto del navegador conserva su cach&eacute;.">i</button>
+              </div>
+              <div class="check-line">
+                <label class="check">
+                  <input type="checkbox" id="opt-cacheStorage" />
+                  <span class="check-txt"><b>Cache Storage</b>
+                    <em>Almac&eacute;n que usan las PWA y las apps modernas para guardar sus assets y funcionar offline. Distinto de la cach&eacute; HTTP.</em></span>
+                </label>
+                <button class="info-btn" type="button" aria-label="M&aacute;s informaci&oacute;n sobre Cache Storage"
+                        data-info-title="Cache Storage"
+                        data-info="Almac&eacute;n programable (Cache API) distinto de la cach&eacute; HTTP: las PWA y las apps modernas guardan aqu&iacute; sus assets para funcionar offline. Si editas un archivo y la web sigue mostrando el viejo aunque recargues, suele ser esto.">i</button>
+              </div>
+              <div class="check-line">
+                <label class="check">
+                  <input type="checkbox" id="opt-cookies" />
+                  <span class="check-txt"><b>Cookies</b>
+                    <em>Datos de sesi&oacute;n y preferencias. Al borrarlas cierras sesi&oacute;n en ese sitio. Se limpian para todo el dominio (incluidos subdominios).</em></span>
+                </label>
+                <button class="info-btn" type="button" aria-label="M&aacute;s informaci&oacute;n sobre las cookies"
+                        data-info-title="Cookies"
+                        data-info="Datos de sesi&oacute;n y preferencias del sitio. Dos avisos: al borrarlas cierras sesi&oacute;n en ese sitio, y Chrome las limpia para todo el dominio registrable (en localhost afecta a todos los puertos; en midominio.com incluye sus subdominios). Si solo quieres refrescar c&oacute;digo, d&eacute;jalas sin marcar.">i</button>
+              </div>
+              <div class="check-line">
+                <label class="check">
+                  <input type="checkbox" id="opt-localData" />
+                  <span class="check-txt"><b>localStorage + IndexedDB</b>
+                    <em>Estado y datos que la app guarda en tu navegador: tokens, ajustes, borradores. Ideal cuando una SPA queda en un estado imposible.</em></span>
+                </label>
+                <button class="info-btn" type="button" aria-label="M&aacute;s informaci&oacute;n sobre localStorage e IndexedDB"
+                        data-info-title="localStorage + IndexedDB"
+                        data-info="Estado que la app guarda en tu navegador: tokens, ajustes, borradores, cach&eacute;s de datos. &Uacute;til cuando una SPA queda en un estado imposible que ni recargando se arregla. Ojo: si la app guarda aqu&iacute; el token de sesi&oacute;n, al borrarlo tambi&eacute;n cierras sesi&oacute;n.">i</button>
+              </div>
+              <div class="check-line">
+                <label class="check">
+                  <input type="checkbox" id="opt-serviceWorkers" />
+                  <span class="check-txt"><b>Service Workers</b>
+                    <em>Scripts que interceptan la red (offline, notificaciones). Si queda uno viejo &laquo;atascado&raquo;, sirve c&oacute;digo antiguo aunque recompiles.</em></span>
+                </label>
+                <button class="info-btn" type="button" aria-label="M&aacute;s informaci&oacute;n sobre los Service Workers"
+                        data-info-title="Service Workers"
+                        data-info="Scripts que interceptan las peticiones de red para dar soporte offline y notificaciones. Un SW viejo &laquo;atascado&raquo; sirve c&oacute;digo antiguo aunque recompiles: borrarlo lo desregistra y la siguiente carga instala la versi&oacute;n nueva. Muy recomendado junto con Cache Storage al desarrollar PWA.">i</button>
+              </div>
+            </div>
+
+            <div class="check-line">
+              <label class="check hard">
+                <input type="checkbox" id="opt-hardReload" />
+                <span class="check-txt"><b>Recargar en duro despu&eacute;s de limpiar</b>
+                  <em>La pesta&ntilde;a objetivo se recarga ignorando la cach&eacute; HTTP, como Ctrl+Shift+R. Recomendado.</em></span>
+              </label>
+              <button class="info-btn" type="button" aria-label="M&aacute;s informaci&oacute;n sobre la recarga en duro"
+                      data-info-title="Recarga en duro (hard reload)"
+                      data-info="Tras limpiar, la pesta&ntilde;a objetivo se recarga con bypass de cach&eacute; HTTP (como Ctrl+Shift+R): todos los recursos se revalidan contra el servidor y ves siempre la versi&oacute;n nueva. Si lo desactivas, la extensi&oacute;n limpia pero no toca la pesta&ntilde;a.">i</button>
+            </div>
+
+            <div class="btn-row big-row">
+              <button id="btn-clean" class="btn primary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19.5 3 12 10.5" />
+                  <path d="M16.5 3.8 20.2 7.5" />
+                  <path d="M10.2 12.3 5 14l-1.5 1.5 5 5L10 19l1.7-5.2" />
+                  <path d="M3.5 15.5 8.5 20.5" />
+                </svg>
+                Limpiar este sitio
+              </button>
+              <button id="btn-preset-save" class="btn ghost" title="Guarda las casillas tal y como están para este origen y se aplicarán solas en el popup">
+                Guardar como perfil
+              </button>
+            </div>
+            <div class="hint">
+              Un <b>perfil</b> recuerda qu&eacute; casillas tienes marcadas para este origen. El popup
+              las aplica autom&aacute;ticamente al detectar el sitio (aparece un aviso verde).
+            </div>
+          </section>
+
+          <!-- Recarga de pestañas -->
+          <section class="panel">
+            <div class="sec-head">
+              <span class="chip chip-lav">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                  <rect x="3" y="4" width="8" height="7" rx="1" />
+                  <rect x="13" y="4" width="8" height="7" rx="1" />
+                  <rect x="3" y="13" width="8" height="7" rx="1" />
+                  <rect x="13" y="13" width="8" height="7" rx="1" />
+                </svg>
+              </span>
+              <div class="sec-txt">
+                <div class="sec-title">Recarga de pesta&ntilde;as</div>
+                <div class="sec-desc">
+                  Utilidades para recargar sin perder el flujo. Se omiten las pesta&ntilde;as en
+                  suspenso y las p&aacute;ginas de extensiones.
+                </div>
+              </div>
+            </div>
+
+            <div class="mini-grid">
+              <button id="btn-hard" class="mini-card">
+                <span class="mc-title">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M21 12a9 9 0 1 1-2.6-6.4" />
+                    <path d="M21 3v6h-6" />
+                  </svg>
+                  Hard reload del objetivo
+                </span>
+                <span class="mc-desc">Recarga la pesta&ntilde;a elegida arriba sin usar cach&eacute;</span>
+              </button>
+              <button id="btn-reload-all" class="mini-card">
+                <span class="mc-title">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                    <rect x="3" y="4" width="8" height="7" rx="1" />
+                    <rect x="13" y="4" width="8" height="7" rx="1" />
+                    <rect x="3" y="13" width="8" height="7" rx="1" />
+                    <rect x="13" y="13" width="8" height="7" rx="1" />
+                  </svg>
+                  Refrescar todas
+                </span>
+                <span class="mc-desc">Todas las pesta&ntilde;as de todas las ventanas</span>
+              </button>
+            </div>
+            <div class="btn-row">
+              <button id="btn-reload-win" class="btn mini">Refrescar solo la ventana actual</button>
+              <span id="reload-info" class="mini-info"></span>
+            </div>
+          </section>
+
+          <!-- Auto-refresh -->
+          <section class="panel">
+            <div class="sec-head">
+              <span class="chip chip-sky">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 3" />
+                </svg>
+              </span>
+              <div class="sec-txt">
+                <div class="sec-title">Auto-refresh</div>
+                <div class="sec-desc">
+                  Recarga la pesta&ntilde;a objetivo cada X segundos &mdash; perfecto para ver cambios
+                  de CSS o contenido sin tocar nada. Sigue activo al cerrar esta p&aacute;gina y se
+                  apaga solo si la pesta&ntilde;a se cierra.
+                </div>
+              </div>
+            </div>
+
+            <div class="auto-ctl">
+              <label class="switch-row" for="auto-toggle">
+                <span class="switch-txt"><b>Activar en la pesta&ntilde;a objetivo
+                    <button class="info-btn" type="button" aria-label="M&aacute;s informaci&oacute;n sobre el auto-refresh"
+                            data-info-title="Auto-refresh"
+                            data-info="Recarga la pesta&ntilde;a elegida cada X segundos, ideal para ver cambios de CSS o contenido sin tocar nada. Sigue activo aunque cierres esta p&aacute;gina (el icono muestra el badge azul AR), se re-arma solo tras cada recarga y se apaga solo si cierras la pesta&ntilde;a.">i</button></b>
+                  <em id="auto-target-label"></em></span>
+                <input type="checkbox" id="auto-toggle" class="switch" />
+              </label>
+              <div id="auto-opts" class="auto-opts hidden">
+                <span>recargar cada</span>
+                <select id="auto-interval">
+                  <option value="5000">5 s</option>
+                  <option value="10000" selected>10 s</option>
+                  <option value="15000">15 s</option>
+                  <option value="30000">30 s</option>
+                  <option value="60000">60 s</option>
+                  <option value="custom">Libre&hellip;</option>
+                </select>
+                <input id="auto-custom" type="number" min="1" max="600" step="1"
+                       class="auto-custom hidden" placeholder="seg"
+                       aria-label="Intervalo libre en segundos (1 a 600)" />
+              </div>
+              <div class="check-line auto-clean-row">
+                <label class="check">
+                  <input type="checkbox" id="auto-clean-chk" />
+                  <span class="check-txt"><b>Limpiar cach&eacute; antes de cada recarga</b>
+                    <em>Modo HMR: purga cach&eacute; HTTP + Cache Storage del sitio justo antes de cada recarga autom&aacute;tica. Nunca toca cookies ni sesiones.</em></span>
+                </label>
+                <button class="info-btn" type="button" aria-label="M&aacute;s informaci&oacute;n sobre limpiar al guardar"
+                        data-info-title="Limpiar al guardar (v1.8)"
+                        data-info="Con el auto-refresh activo, justo antes de cada recarga se purga la cach&eacute; HTTP y el Cache Storage del origen de la pesta&ntilde;a: la p&aacute;gina se reconstruye desde cero, como al guardar en tu editor (ciclo HMR incluido). Nunca borra cookies, localStorage ni Service Workers, as&iacute; que tu sesi&oacute;n y tu estado quedan intactos. Las purgas autom&aacute;ticas no llenan el historial ni las estad&iacute;sticas por sitio.">i</button>
+              </div>
+            </div>
+            <div class="lbl-sub">Auto-refresh activos ahora mismo</div>
+            <ul id="auto-list" class="row-list"></ul>
+          </section>
+        </div>
+
+        <!-- ============ Columna lateral ============ -->
+        <div class="col side">
+          <!-- Perfiles -->
+          <section class="panel">
+            <div class="sec-head">
+              <span class="chip chip-mint">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3l7 4v5c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V7z" />
+                </svg>
+              </span>
+              <div class="sec-txt">
+                <div class="sec-title">Perfiles por sitio</div>
+                <div class="sec-desc">
+                  Pulsa en uno para aplicar sus casillas al panel de limpieza.
+                </div>
+              </div>
+            </div>
+            <ul id="preset-list" class="row-list"></ul>
+          </section>
+
+          <!-- Historial -->
+          <section class="panel">
+            <div class="sec-head">
+              <span class="chip chip-sky">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 3" />
+                </svg>
+              </span>
+              <div class="sec-txt">
+                <div class="sec-title">Historial
+                  <button class="info-btn" type="button" aria-label="M&aacute;s informaci&oacute;n sobre el historial y su exportaci&oacute;n"
+                          data-info-title="Historial y exportaci&oacute;n"
+                          data-info="Aqu&iacute; se registra cada limpieza: cu&aacute;ndo, sobre qu&eacute; origen, qu&eacute; datos se borraron y desde d&oacute;nde se lanz&oacute; (popup, atajo, men&uacute;...). Exportar en CSV te lo abre en Excel u Hojas de c&aacute;lculo (ideal para auditar cu&aacute;nto limpias por proyecto); el JSON guarda el detalle completo. Se exporta TODO el historial guardado, no solo lo visible.">i</button>
+                </div>
+                <div class="sec-desc">&Uacute;ltimas limpiezas: cu&aacute;ndo, d&oacute;nde y qu&eacute; se borr&oacute;. Se configura en la pesta&ntilde;a <b>Configuraci&oacute;n</b>.</div>
+              </div>
+              <button id="btn-clear-history" class="btn mini danger">Vaciar</button>
+            </div>
+            <div class="list-tools">
+              <span>Exportar:</span>
+              <button id="btn-history-csv" class="btn mini" title="Descargar el historial completo en CSV (Excel / Hojas de c&aacute;lculo)">CSV</button>
+              <button id="btn-history-json" class="btn mini" title="Descargar el historial completo en JSON (detalle)">JSON</button>
+            </div>
+            <ul id="history" class="history"></ul>
+          </section>
+
+          <!-- Estadísticas por sitio (v1.8) -->
+          <section class="panel">
+            <div class="sec-head">
+              <span class="chip chip-mint">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M6 20V10" />
+                  <path d="M12 20V4" />
+                  <path d="M18 20V13" />
+                </svg>
+              </span>
+              <div class="sec-txt">
+                <div class="sec-title">Estad&iacute;sticas por sitio
+                  <button class="info-btn" type="button" aria-label="M&aacute;s informaci&oacute;n sobre las estad&iacute;sticas por sitio"
+                          data-info-title="Estad&iacute;sticas por sitio (v1.8)"
+                          data-info="Recuento de cu&aacute;ntas limpiezas has lanzado sobre cada origen, con su &uacute;ltima fecha. Cuenta las limpiezas del popup, del Panel, de los atajos, del men&uacute; contextual, del panel de DevTools y de los comodines (cada origen resuelto suma 1). Las purgas autom&aacute;ticas del &laquo;limpiar al guardar&raquo; no cuentan, para que el ranking no se llene de ciclos repetidos. Todo se guarda solo en este navegador (chrome.storage.local) y el bot&oacute;n Reiniciar lo pone a cero.">i</button>
+                </div>
+                <div class="sec-desc">Cu&aacute;ntas veces has limpiado cada origen, de un vistazo.</div>
+              </div>
+              <button id="btn-reset-site-stats" class="btn mini danger" title="Pone a cero el recuento por sitio (no borra el historial)">Reiniciar</button>
+            </div>
+            <ul id="site-stats" class="site-stats"></ul>
+          </section>
+
+          <!-- Glosario -->
+          <section class="panel">
+            <div class="sec-head">
+              <span class="chip chip-pink">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+              </span>
+              <div class="sec-txt">
+                <div class="sec-title">&iquest;Qu&eacute; es cada cosa?</div>
+                <div class="sec-desc">Glosario r&aacute;pido sin jerga innecesaria.</div>
+              </div>
+            </div>
+            <dl class="gloss">
+              <dt>Cach&eacute; HTTP</dt>
+              <dd>Copias de im&aacute;genes, JS y CSS que guarda el navegador para que las webs abran m&aacute;s r&aacute;pido. Al borrarla, todo se descarga de nuevo.</dd>
+              <dt>Cache Storage</dt>
+              <dd>Almac&eacute;n programable (Cache API) que usan las PWA y las apps modernas para guardar sus assets y funcionar offline.</dd>
+              <dt>Cookies</dt>
+              <dd>Peque&ntilde;os datos de sesi&oacute;n y preferencias. Borrarlas te desconecta de ese sitio.</dd>
+              <dt>localStorage + IndexedDB</dt>
+              <dd>Donde las apps guardan estado y datos en tu navegador: tokens, ajustes, borradores, caches de datos.</dd>
+              <dt>Service Workers</dt>
+              <dd>Scripts que interceptan las peticiones de red para dar offline, notificaciones, etc. Uno viejo puede servir c&oacute;digo antiguo sin que te des cuenta.</dd>
+              <dt>Hard reload</dt>
+              <dd>Recargar ignorando la cach&eacute; HTTP: todo se revalida contra el servidor. Equivale a Ctrl+Shift+R.</dd>
+              <dt>Origen</dt>
+              <dd>Esquema + dominio + puerto. <code>http://localhost:3000</code> y <code>http://localhost:5173</code> son or&iacute;genes distintos y se limpian por separado.</dd>
+            </dl>
+          </section>
+
+          <!-- Atajos -->
+          <section class="panel">
+            <div class="sec-head">
+              <span class="chip chip-lav">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="6" width="20" height="12" rx="2" />
+                  <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6" />
+                </svg>
+              </span>
+              <div class="sec-txt">
+                <div class="sec-title">Atajos de teclado</div>
+                <div class="sec-desc">Puedes cambiarlos en
+                  <a class="ext-link" href="chrome://extensions/shortcuts" target="_blank">chrome://extensions/shortcuts</a>.
+                </div>
+              </div>
+            </div>
+            <div class="shortcut-row"><span><kbd>Alt</kbd> + <kbd>C</kbd></span>
+              <span class="sc-desc">Limpiar el sitio de la pesta&ntilde;a activa y recargar en duro</span></div>
+            <div class="shortcut-row"><span><kbd>Alt</kbd> + <kbd>R</kbd></span>
+              <span class="sc-desc">Refrescar todas las pesta&ntilde;as del navegador</span></div>
+            <div class="shortcut-row"><span>Clic derecho</span>
+              <span class="sc-desc">Men&uacute; contextual: limpiar este sitio, limpiar + recargar, refrescar todo</span></div>
+            <div style="margin-top:9px">
+              <a class="ext-link" href="#atajos">Configurar qu&eacute; hacen los atajos &rarr;</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================
+         PESTAÑA 2 · CONFIGURACIÓN
+         ================================================== -->
+    <section id="tab-configuracion" class="tabpane hidden">
+      <section class="hero">
+        <div class="hero-txt">
+          <h2>Configuraci&oacute;n</h2>
+          <p>
+            Ajusta la extensi&oacute;n a tu gusto: elige un acento de color, decide cu&aacute;nto
+            historial guardar y controla los avisos. Todo se sincroniza con tu cuenta de Chrome
+            (chrome.storage.sync), menos el historial, que vive en este navegador.
+          </p>
+        </div>
+        <div class="hero-emoji" aria-hidden="true">&#127912;</div>
+      </section>
+
+      <div class="grid">
+        <div class="col">
+          <!-- Apariencia -->
+          <section class="panel">
+            <div class="sec-head">
+              <span class="chip chip-pink">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3a9 9 0 1 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01a1.5 1.5 0 0 1 1.12-2.49H16a5 5 0 0 0 5-5c0-4.42-4.03-9-9-9z" />
+                  <circle cx="7.5" cy="11.5" r="1" /><circle cx="10.5" cy="7.5" r="1" /><circle cx="15" cy="7.5" r="1" />
+                </svg>
+              </span>
+              <div class="sec-txt">
+                <div class="sec-title">Apariencia</div>
+                <div class="sec-desc">
+                  Toda la interfaz combina tonos oscuros y claros con acentos de color; aqu&iacute; eliges el color que domina. Se aplica
+                  al popup y a este centro de control al instante.
+                </div>
+              </div>
+            </div>
+            <div id="theme-swatches" class="swatches">
+              <button class="swatch" data-theme="multi" title="Multicolor: acento verde esmeralda con toques de cada color">
+                <span class="sw-preview sw-multi"></span>
+                <span class="sw-name">Multicolor</span>
+                <span class="sw-desc">acento verde y toques de color</span>
+              </button>
+              <button class="swatch" data-theme="chicle" title="Acento rosa chicle">
+                <span class="sw-preview sw-chicle"></span>
+                <span class="sw-name">Chicle</span>
+                <span class="sw-desc">rosa fucsia intenso</span>
+              </button>
+              <button class="swatch" data-theme="lavanda" title="Acento lila">
+                <span class="sw-preview sw-lavanda"></span>
+                <span class="sw-name">Lavanda</span>
+                <span class="sw-desc">violeta profundo</span>
+              </button>
+              <button class="swatch" data-theme="menta" title="Acento menta">
+                <span class="sw-preview sw-menta"></span>
+                <span class="sw-name">Menta</span>
+                <span class="sw-desc">verde menta · teal</span>
+              </button>
+              <button class="swatch" data-theme="cielo" title="Acento azul cielo">
+                <span class="sw-preview sw-cielo"></span>
+                <span class="sw-name">Cielo</span>
+                <span class="sw-desc">azul clásico</span>
+              </button>
+            </div>
+            <div class="set-row" style="border-top:1px dashed var(--line); margin-top:12px">
+              <div class="set-txt">
+                <b>Modo de color: claro / oscuro</b>
+                <em>«Auto» sigue al tema de tu sistema al instante (matchMedia). El oscuro mantiene los acentos de color.</em>
+              </div>
+              <select id="set-mode" class="set-select">
+                <option value="auto">Auto (según sistema)</option>
+                <option value="claro">Claro</option>
+                <option value="oscuro">Oscuro</option>
+              </select>
+            </div>
+          </section>
+
+          <!-- Comportamiento -->
+          <section class="panel">
+            <div class="sec-head">
+              <span class="chip chip-lav">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M12 3v2" /><path d="M12 19v2" /><path d="M3 12h2" /><path d="M19 12h2" />
+                </svg>
+              </span>
+              <div class="sec-txt">
+                <div class="sec-title">Comportamiento</div>
+                <div class="sec-desc">Peque&ntilde;os gestos que cambian c&oacute;mo se siente la extensi&oacute;n en el d&iacute;a a d&iacute;a.</div>
+              </div>
+            </div>
+
+            <div class="set-row">
+              <div class="set-txt">
+                <b>Intervalo inicial del auto-refresh</b>
+                <em>Cuando activas el auto-refresh, este es el valor que aparece preseleccionado.</em>
+              </div>
+              <select id="set-default-interval" class="set-select">
+                <option value="5000">5 segundos</option>
+                <option value="10000">10 segundos</option>
+                <option value="15000">15 segundos</option>
+                <option value="30000">30 segundos</option>
+                <option value="60000">60 segundos</option>
+              </select>
+            </div>
+            <div class="set-row">
+              <div class="set-txt">
+                <b>Confirmar antes de refrescar todas las pesta&ntilde;as</b>
+                <em>Pide confirmaci&oacute;n (bot&oacute;n y popup) antes de recargar todas las pesta&ntilde;as de golpe. Los atajos de teclado no pueden preguntar, as&iacute; que all&iacute; no aplica.</em>
+              </div>
+              <input type="checkbox" id="set-confirm-all" class="switch" />
+            </div>
+            <div class="set-row last">
+              <div class="set-txt">
+                <b>Badge de confirmaci&oacute;n al limpiar</b>
+                <em>Muestra avisos sobre el icono de la extensi&oacute;n: &laquo;OK&raquo; al limpiar, &laquo;Zz&raquo; al pausar, &laquo;YA&raquo; si ya estaba en pausa (o ya despierta), &laquo;0&raquo; si no hab&iacute;a nada, &laquo;!&raquo; en errores y &laquo;AR&raquo; con auto-refresh activo. v1.9.2: ahora TODOS los badges obedecen este interruptor.</em>
+              </div>
+              <input type="checkbox" id="set-badge" class="switch" />
+            </div>
+          </section>
+        </div>
+
+        <div class="col side">
+          <!-- Historial -->
+          <section class="panel">
+            <div class="sec-head">
+              <span class="chip chip-sky">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 3" />
+                </svg>
+              </span>
+              <div class="sec-txt">
+                <div class="sec-title">Historial</div>
+                <div class="sec-desc">Registro local de tus limpiezas, solo en este navegador.</div>
+              </div>
+            </div>
+            <div class="set-row">
+              <div class="set-txt">
+                <b>Guardar historial de limpiezas</b>
+                <em>Si lo apagas, no se registra nada nuevo (y el panel queda vac&iacute;o).</em>
+              </div>
+              <input type="checkbox" id="set-history-enabled" class="switch" />
+            </div>
+            <div class="set-row last">
+              <div class="set-txt">
+                <b>M&aacute;ximo de entradas</b>
+                <em>Las m&aacute;s antiguas se descartan autom&aacute;ticamente.</em>
+              </div>
+              <select id="set-history-max" class="set-select">
+                <option value="10">10</option>
+                <option value="20">20</option>
+                <option value="50">50</option>
+              </select>
+            </div>
+            <div class="btn-row" style="margin-top:10px">
+              <button id="btn-clear-history-cfg" class="btn mini danger">Vaciar historial ahora</button>
+            </div>
+          </section>
+
+          <!-- Datos y copia de seguridad -->
+          <section class="panel">
+            <div class="sec-head">
+              <span class="chip chip-mint">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <path d="M7 10l5 5 5-5" />
+                  <path d="M12 15V3" />
+                </svg>
+              </span>
+              <div class="sec-txt">
+                <div class="sec-title">Copia de seguridad</div>
+                <div class="sec-desc">
+                  Exporta tus ajustes y perfiles a un archivo JSON, o imp&oacute;rtalos en otro
+                  equipo. El historial no se incluye (es local de cada navegador).
+                </div>
+              </div>
+            </div>
+            <div class="btn-row col-btns">
+              <button id="btn-export" class="btn ghost">Exportar ajustes</button>
+              <button id="btn-import" class="btn ghost">Importar archivo&hellip;</button>
+            </div>
+            <div class="btn-row" style="margin-top:6px">
+              <button id="btn-reset" class="btn mini danger"
+                      title="Borra ajustes, perfiles, preferencias e historial y deja la extensión como recién instalada">
+                Restablecer todo (borra datos)
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================
+         PESTAÑA 3 · ATAJOS
+         ================================================== -->
+    <section id="tab-atajos" class="tabpane hidden">
+      <section class="hero">
+        <div class="hero-txt">
+          <h2>Qu&eacute; hace cada atajo</h2>
+          <p>
+            Configura el comportamiento de <kbd>Alt</kbd>+<kbd>C</kbd> (limpiar el sitio de la
+            pesta&ntilde;a activa) y de <kbd>Alt</kbd>+<kbd>R</kbd> (refrescar pesta&ntilde;as) sin
+            salir de aqu&iacute;. Las combinaciones de teclas se cambian solo en
+            <a class="ext-link" href="chrome://extensions/shortcuts" target="_blank">chrome://extensions/shortcuts</a>;
+            lo que s&iacute; puedes decidir es qu&eacute; borran.
+          </p>
+        </div>
+        <div class="hero-emoji" aria-hidden="true">&#9000;</div>
+      </section>
+
+      <div class="grid">
+        <div class="col">
+          <!-- Alt+C -->
+          <section class="panel">
+            <div class="sec-head">
+              <span class="chip chip-mint">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19.5 3 12 10.5" />
+                  <path d="M16.5 3.8 20.2 7.5" />
+                  <path d="M10.2 12.3 5 14l-1.5 1.5 5 5L10 19l1.7-5.2" />
+                  <path d="M3.5 15.5 8.5 20.5" />
+                </svg>
+              </span>
+              <div class="sec-txt">
+                <div class="sec-title"><kbd>Alt</kbd> + <kbd>C</kbd> &middot; Limpiar el sitio de la pesta&ntilde;a activa</div>
+                <div class="sec-desc">
+                  El atajo limpia el origen de la pesta&ntilde;a donde est&eacute;s en ese momento.
+                  Decide aqu&iacute; qu&eacute; borra: con el modo inteligente usa la combinaci&oacute;n
+                  segura; en manual, las casillas de abajo.
+                </div>
+              </div>
+            </div>
+
+            <div class="set-row">
+              <div class="set-txt">
+                <b>Modo inteligente
+                  <button class="info-btn" type="button" aria-label="M&aacute;s informaci&oacute;n sobre el modo inteligente"
+                          data-info-title="&iquest;Qu&eacute; borra el modo inteligente?"
+                          data-info="Alt+C borra del sitio activo: cach&eacute; HTTP + Cache Storage + Service Workers. NO toca cookies ni localStorage/IndexedDB, as&iacute; que no pierdes la sesi&oacute;n ni el estado de la app. Es la combinaci&oacute;n segura que arregla la mayor&iacute;a de los &laquo;no veo mi cambio&raquo; sin dejarte fuera. Mientras est&aacute; activo, las casillas del modo manual quedan bloqueadas.">i</button></b>
+                <em>Alt+C decide solo qu&eacute; borrar: lo seguro para refrescar c&oacute;digo sin cerrar tu sesi&oacute;n.</em>
+              </div>
+              <input type="checkbox" id="sc-smart" class="switch" />
+            </div>
+            <div id="sc-smart-hint" class="hint amber"></div>
+
+            <div class="lbl-sub">Qu&eacute; borra Alt+C en modo manual</div>
+            <div class="checks">
+              <div class="check-line sc-type-line">
+                <label class="check">
+                  <input type="checkbox" id="sc-opt-cache" />
+                  <span class="check-txt"><b>Cach&eacute; HTTP</b>
+                    <em>Im&aacute;genes, JS y CSS guardados por Chrome al cargar la web</em></span>
+                </label>
+                <button class="info-btn" type="button" aria-label="M&aacute;s informaci&oacute;n sobre la cach&eacute; HTTP"
+                        data-info-title="Cach&eacute; HTTP"
+                        data-info="Copias de im&aacute;genes, JS y CSS que Chrome guarda al cargar la web. Al borrarla, la siguiente visita descarga todo de nuevo: es lo que arregla el cl&aacute;sico &laquo;no veo mi cambio&raquo;.">i</button>
+              </div>
+              <div class="check-line sc-type-line">
+                <label class="check">
+                  <input type="checkbox" id="sc-opt-cacheStorage" />
+                  <span class="check-txt"><b>Cache Storage</b>
+                    <em>Assets offline de PWA y apps modernas (Cache API)</em></span>
+                </label>
+                <button class="info-btn" type="button" aria-label="M&aacute;s informaci&oacute;n sobre Cache Storage"
+                        data-info-title="Cache Storage"
+                        data-info="Almac&eacute;n programable (Cache API) distinto de la cach&eacute; HTTP: las PWA y las apps modernas guardan aqu&iacute; sus assets para funcionar offline. Borrarlo evita que un service worker siga sirviendo assets viejos.">i</button>
+              </div>
+              <div class="check-line sc-type-line">
+                <label class="check">
+                  <input type="checkbox" id="sc-opt-cookies" />
+                  <span class="check-txt"><b>Cookies</b>
+                    <em>Ojo: cierra tu sesi&oacute;n en el sitio</em></span>
+                </label>
+                <button class="info-btn" type="button" aria-label="M&aacute;s informaci&oacute;n sobre las cookies"
+                        data-info-title="Cookies en el atajo"
+                        data-info="Datos de sesi&oacute;n y preferencias. Al borrarlas cierras sesi&oacute;n en ese sitio, y Chrome las limpia para todo el dominio registrable (todos los puertos de localhost, o midominio.com con sus subdominios). &Uacute;til para probar flujos de login desde cero; peligroso si el atajo te desconecta sin querer.">i</button>
+              </div>
+              <div class="check-line sc-type-line">
+                <label class="check">
+                  <input type="checkbox" id="sc-opt-localData" />
+                  <span class="check-txt"><b>localStorage + IndexedDB</b>
+                    <em>Estado y datos que la app guarda en tu navegador</em></span>
+                </label>
+                <button class="info-btn" type="button" aria-label="M&aacute;s informaci&oacute;n sobre localStorage e IndexedDB"
+                        data-info-title="localStorage + IndexedDB en el atajo"
+                        data-info="Estado que la app guarda en tu navegador: tokens, ajustes, borradores, cach&eacute;s de datos. Borrarlo resetea la app por completo (puede cerrar sesi&oacute;n si el token vive aqu&iacute;). &Uacute;til cuando una SPA queda en un estado imposible.">i</button>
+              </div>
+              <div class="check-line sc-type-line">
+                <label class="check">
+                  <input type="checkbox" id="sc-opt-serviceWorkers" />
+                  <span class="check-txt"><b>Service Workers</b>
+                    <em>Quita SW viejos que sirven c&oacute;digo antiguo</em></span>
+                </label>
+                <button class="info-btn" type="button" aria-label="M&aacute;s informaci&oacute;n sobre los Service Workers"
+                        data-info-title="Service Workers en el atajo"
+                        data-info="Scripts que interceptan las peticiones de red para dar offline y notificaciones. Un SW viejo &laquo;atascado&raquo; sirve c&oacute;digo antiguo aunque recompiles: borrarlo lo desregistra y la siguiente carga instala la versi&oacute;n nueva.">i</button>
+              </div>
+            </div>
+
+            <div class="set-row last" style="margin-top:8px">
+              <div class="set-txt">
+                <b>Recargar en duro despu&eacute;s de limpiar
+                  <button class="info-btn" type="button" aria-label="M&aacute;s informaci&oacute;n sobre la recarga en duro del atajo"
+                          data-info-title="Recarga en duro tras Alt+C"
+                          data-info="Si lo activas, tras borrar los datos Alt+C recarga la pesta&ntilde;a activa ignorando la cach&eacute; HTTP (como Ctrl+Shift+R). Si lo desactivas, el atajo solo limpia: t&uacute; decides cu&aacute;ndo recargar. Esta opci&oacute;n se aplica tanto en modo inteligente como en manual.">i</button></b>
+                <em>Tras borrar, la pesta&ntilde;a activa se recarga como Ctrl+Shift+R.</em>
+              </div>
+              <input type="checkbox" id="sc-hard-reload" class="switch" />
+            </div>
+          </section>
+
+          <!-- Alt+R -->
+          <section class="panel">
+            <div class="sec-head">
+              <span class="chip chip-lav">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                  <rect x="3" y="4" width="8" height="7" rx="1" />
+                  <rect x="13" y="4" width="8" height="7" rx="1" />
+                  <rect x="3" y="13" width="8" height="7" rx="1" />
+                  <rect x="13" y="13" width="8" height="7" rx="1" />
+                </svg>
+              </span>
+              <div class="sec-txt">
+                <div class="sec-title"><kbd>Alt</kbd> + <kbd>R</kbd> &middot; Refrescar pesta&ntilde;as</div>
+                <div class="sec-desc">
+                  Recarga normal (sin bypass de cach&eacute;) las pesta&ntilde;as seg&uacute;n el
+                  alcance que elijas. Las p&aacute;ginas internas y las pesta&ntilde;as en suspenso
+                  se omiten.
+                </div>
+              </div>
+            </div>
+            <div class="set-row last">
+              <div class="set-txt">
+                <b>Alcance de Alt + R
+                  <button class="info-btn" type="button" aria-label="M&aacute;s informaci&oacute;n sobre el alcance de Alt+R"
+                          data-info-title="Alcance de Alt+R"
+                          data-info="Todas las pesta&ntilde;as: recarga las de todas las ventanas del navegador. Solo la ventana actual: recarga &uacute;nicamente las de la ventana donde est&eacute;s, &uacute;til si tienes varios proyectos en ventanas separadas. En ambos casos se omiten pesta&ntilde;as en suspenso y p&aacute;ginas internas del navegador.">i</button></b>
+                <em>Elige si refresca todas las ventanas o solo la que est&eacute;s usando.</em>
+              </div>
+              <select id="sc-reload-scope" class="set-select">
+                <option value="all">Todas las ventanas</option>
+                <option value="window">Solo la ventana actual</option>
+              </select>
+            </div>
+          </section>
+        </div>
+
+        <!-- Columna lateral -->
+        <div class="col side">
+          <section class="panel">
+            <div class="sec-head">
+              <span class="chip chip-sky">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+              </span>
+              <div class="sec-txt">
+                <div class="sec-title">Chuleta de atajos</div>
+                <div class="sec-desc">Resumen en vivo de lo que har&aacute;n con tu configuraci&oacute;n actual.</div>
+              </div>
+            </div>
+            <div class="shortcut-row"><span><kbd>Alt</kbd> + <kbd>C</kbd></span>
+              <span class="sc-desc">Limpiar el sitio activo &middot; <span id="sc-sum-clean" class="sc-state">modo inteligente</span></span></div>
+            <div class="shortcut-row"><span><kbd>Alt</kbd> + <kbd>R</kbd></span>
+              <span class="sc-desc">Refrescar pesta&ntilde;as &middot; <span id="sc-sum-reload" class="sc-state sky">todas las ventanas</span></span></div>
+            <div class="shortcut-row"><span>Clic derecho</span>
+              <span class="sc-desc">Mismo comportamiento que <kbd>Alt</kbd>+<kbd>C</kbd> en el men&uacute; contextual</span></div>
+            <div class="hint" style="margin-top:10px">
+              Las combinaciones de teclas se cambian en
+              <a class="ext-link" href="chrome://extensions/shortcuts" target="_blank">chrome://extensions/shortcuts</a>.
+              Aqu&iacute; configuras <b>qu&eacute; hacen</b>, que es lo que importa.
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="sec-head">
+              <span class="chip chip-pink">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9.5" />
+                  <path d="M12 11v5" /><path d="M12 7.5h.01" />
+                </svg>
+              </span>
+              <div class="sec-txt">
+                <div class="sec-title">&iquest;Por qu&eacute; un modo inteligente?</div>
+                <div class="sec-desc">
+                  Porque un atajo se pulsa sin mirar. Si Alt+C borrara cookies sin avisar, te
+                  desconectar&iacute;a de tus webs; si nunca las borrara, no podr&iacute;as probar
+                  logins. Con el modo inteligente, el atajo hace siempre lo seguro; cuando necesitas
+                  algo m&aacute;s quir&uacute;rgico, desact&iacute;valo y marca tus casillas, o usa el
+                  popup donde ves exactamente qu&eacute; se va a borrar.
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================
+         PESTAÑA 4 · PESTAÑAS (Administrador + pausa, v1.7)
+         ================================================== -->
+    <section id="tab-pestanas" class="tabpane hidden">
+      <section class="hero">
+        <div class="hero-txt">
+          <h2>Administrador de pesta&ntilde;as</h2>
+          <p>
+            Todas las pesta&ntilde;as de todas las ventanas con su consumo de memoria (estimado),
+            buscador, filtros r&aacute;pidos y pausa (discard) para liberar RAM sin cerrar nada:
+            la pesta&ntilde;a pausada sigue en la barra y se recarga al hacer clic.
+          </p>
+        </div>
+        <div class="hero-emoji" aria-hidden="true">&#128736;</div>
+      </section>
+
+      <!-- Gestor a pantalla completa -->
+      <section class="panel">
+        <div class="sec-head">
+          <span class="chip chip-lav">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="5" rx="1.5" />
+              <rect x="3" y="12" width="18" height="5" rx="1.5" />
+              <path d="M7 6.5h.01" />
+              <path d="M7 14.5h.01" />
+            </svg>
+          </span>
+          <div class="sec-txt">
+            <div class="sec-title">Lista de pesta&ntilde;as
+              <button class="info-btn" type="button" aria-label="M&aacute;s informaci&oacute;n sobre c&oacute;mo se mide la RAM"
+                      data-info-title="&iquest;C&oacute;mo se mide la RAM de cada pesta&ntilde;a?"
+                      data-info="Chrome estable NO permite leer la memoria exacta por pesta&ntilde;a (chrome.processes solo existe en el canal Dev, y la extensi&oacute;n lo usa si lo detecta). Por eso se muestra una ESTIMACI&Oacute;N: una sonda lee performance.memory.usedJSHeapSize de cada pesta&ntilde;a abierta y se combina con heur&iacute;sticas (tipo de sitio, audio). El dato real lo da el Administrador de tareas de Chrome: May&uacute;s+Esc.">i</button>
+            </div>
+            <div class="sec-desc">Se actualiza cada pocos segundos solo mientras esta pesta&ntilde;a est&aacute; visible.</div>
+          </div>
+        </div>
+        <div id="tabman-mount"></div>
+      </section>
+
+      <!-- Ajustes de la pausa -->
+      <div class="grid">
+        <div class="col">
+          <section class="panel">
+            <div class="sec-head">
+              <span class="chip chip-amber">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12.8A2.2 2.2 0 0 0 19 15H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" opacity="0" />
+                  <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                  <path d="M13.7 21a2 2 0 0 1-3.4 0" />
+                </svg>
+              </span>
+              <div class="sec-txt">
+                <div class="sec-title">Pausa autom&aacute;tica (ahorro de RAM)</div>
+                <div class="sec-desc">
+                  Pausa solas las pesta&ntilde;as inactivas un rato. NUNCA se pausan: la activa,
+                  las que reproducen audio, las ancladas ni las de la lista blanca.
+                  <button class="info-btn" type="button" aria-label="M&aacute;s informaci&oacute;n sobre la pausa autom&aacute;tica"
+                          data-info-title="&iquest;Qu&eacute; hace pausar una pesta&ntilde;a?"
+                          data-info="Pausar usa chrome.tabs.discard(): Chrome descarga la pesta&ntilde;a de la memoria pero la pesta&ntilde;a SIGUE en la barra con su t&iacute;tulo y favicon; al hacer clic (o con el bot&oacute;n ▶ del administrador) se recupera TAL COMO ESTABA, con su punto de lectura incluido. No se cierra nada ni se pierden pesta&ntilde;as. Detalle t&eacute;cnico: Chrome nunca descarta la pesta&ntilde;a activa, por eso la pausa individual de la activa pasa antes a la pesta&ntilde;a vecina. Las pausadas se muestran en la lista con badge naranja y un bot&oacute;n ▶ para reanudarlas.">i</button>
+                </div>
+              </div>
+            </div>
+            <div class="set-row">
+              <div class="set-txt">
+                <b>Pausar pesta&ntilde;as inactivas autom&aacute;ticamente</b>
+                <em>Comprueba cada minuto. Desactivado por defecto: t&uacute; decides cu&aacute;ndo pausar.</em>
+              </div>
+              <input type="checkbox" id="tm-auto" class="switch" />
+            </div>
+            <div class="set-row">
+              <div class="set-txt">
+                <b>Pausar tras&hellip; (minutos sin usar)</b>
+                <em>Solo lo usa la pausa autom&aacute;tica. Alt+P, el bot&oacute;n &laquo;Pausar las que no uso&raquo; y el men&uacute; del icono pausan al momento TODAS las pesta&ntilde;as no exentas, sin esperar este tiempo.</em>
+              </div>
+              <select id="tm-min" class="set-select">
+                <option value="10">10 minutos</option>
+                <option value="20">20 minutos</option>
+                <option value="30">30 minutos</option>
+                <option value="60">1 hora</option>
+                <option value="120">2 horas</option>
+              </select>
+            </div>
+            <div class="set-row last">
+              <div class="set-txt">
+                <b>Intervalo de actualizaci&oacute;n del administrador</b>
+                <em>Cada cu&aacute;nto se vuelve a medir la RAM mientras el administrador est&aacute; abierto. Tambi&eacute;n vale para el popup.</em>
+              </div>
+              <select id="tm-refresh" class="set-select">
+                <option value="3">3 segundos</option>
+                <option value="5">5 segundos</option>
+                <option value="10">10 segundos</option>
+              </select>
+            </div>
+          </section>
+        </div>
+
+        <div class="col side">
+          <section class="panel">
+            <div class="sec-head">
+              <span class="chip chip-sky">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </span>
+              <div class="sec-txt">
+                <div class="sec-title">Lista blanca: nunca pausar
+                  <button class="info-btn" type="button" aria-label="M&aacute;s informaci&oacute;n sobre la lista blanca"
+                          data-info-title="Lista blanca de dominios"
+                          data-info="Los dominios de esta lista (y sus subdominios) nunca se pausan: ni con el bot&oacute;n, ni con Alt+P, ni con la pausa autom&aacute;tica. &Uacute;til para el correo, el calendario o las videollamadas. Escribe un dominio como mail.google.com o midominio.com.">i</button>
+                </div>
+                <div class="sec-desc">Escribe un dominio y pulsa A&ntilde;adir. Coincide tambi&eacute;n con sus subdominios.</div>
+              </div>
+            </div>
+            <div class="wl-row">
+              <input id="tm-wl-input" type="text" spellcheck="false" placeholder="p. ej. mail.google.com" />
+              <button id="tm-wl-add" class="btn mini">A&ntilde;adir</button>
+            </div>
+            <ul id="tm-whitelist" class="row-list"></ul>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Sin servidores, sin telemetr&iacute;a &middot; todo se guarda en tu navegador (chrome.storage)
+  </footer>
+
+  <input type="file" id="import-file" accept="application/json,.json" class="hidden" />
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="../i18n.js"></script>
+  <script src="../info.js"></script>
+  <script src="../pause-core.js"></script>
+  <script src="../tabs-manager.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

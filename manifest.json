@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Cache Cleaner",
+  "short_name": "Cache Cleaner",
+  "version": "1.11.0",
+  "default_locale": "en",
+  "description": "__MSG_extDescription__",
+  "minimum_chrome_version": "102",
+  "permissions": [
+    "browsingData",
+    "tabs",
+    "scripting",
+    "storage",
+    "contextMenus",
+    "alarms"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "devtools_page": "devtools/devtools.html",
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "__MSG_actionTitle__",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "clean-active-site": {
+      "suggested_key": {
+        "default": "Alt+C"
+      },
+      "description": "__MSG_cmdClean__"
+    },
+    "reload-all-tabs": {
+      "suggested_key": {
+        "default": "Alt+R"
+      },
+      "description": "__MSG_cmdReload__"
+    },
+    "open-manager": {
+      "suggested_key": {
+        "default": "Alt+T"
+      },
+      "description": "__MSG_cmdManager__"
+    },
+    "pause-inactive-tabs": {
+      "suggested_key": {
+        "default": "Alt+P"
+      },
+      "description": "__MSG_cmdPause__"
+    }
+  }
+}

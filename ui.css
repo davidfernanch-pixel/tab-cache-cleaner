@@ -1,0 +1,173 @@
+/* ============================================================
+   Tab Cache Cleaner v1.10 — capa visual común (ui.css)
+   Se carga DESPUÉS de popup.css / options.css / panel.css y unifica
+   los componentes que comparten: casillas, interruptores, ayudas ⓘ,
+   botones, chips de sección, teclas y foco. Solo toca el aspecto:
+   ningún id ni clase cambia, así que el JS sigue igual.
+   ============================================================ */
+
+:root {
+  --r-lg: 14px;
+  --r-md: 10px;
+  --r-sm: 7px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  /* acento: halo de foco y fondo suave (por tema, sin color-mix para Chrome 102) */
+  --ac-soft: rgba(16, 185, 129, .10);
+  --ac-ring: rgba(16, 185, 129, .28);
+  --elev-1: 0 1px 2px rgba(15, 23, 42, .05), 0 1px 1px rgba(15, 23, 42, .03);
+  --elev-2: 0 1px 2px rgba(15, 23, 42, .06), 0 6px 18px -6px rgba(15, 23, 42, .14);
+  --check-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.4l2.9 2.9 6.1-6.6' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+body[data-theme="chicle"]  { --ac-soft: rgba(236, 72, 153, .10); --ac-ring: rgba(236, 72, 153, .28); }
+body[data-theme="lavanda"] { --ac-soft: rgba(139, 92, 246, .10); --ac-ring: rgba(139, 92, 246, .28); }
+body[data-theme="menta"]   { --ac-soft: rgba(20, 184, 166, .10); --ac-ring: rgba(20, 184, 166, .28); }
+body[data-theme="cielo"]   { --ac-soft: rgba(59, 130, 246, .10); --ac-ring: rgba(59, 130, 246, .28); }
+body.dark {
+  --elev-1: 0 1px 2px rgba(0, 0, 0, .35);
+  --elev-2: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 22px -8px rgba(0, 0, 0, .6);
+}
+
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+/* ---------- foco visible y coherente (teclado) ---------- */
+:where(button, input, select, a, [tabindex]):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ac-ring);
+}
+
+/* ---------- tarjetas ---------- */
+.card, .panel {
+  border-radius: var(--r-lg);
+  box-shadow: var(--elev-2);
+}
+
+/* ---------- chips de sección: un poco más grandes y sin borde duro ---------- */
+.sec-head { gap: 10px; }
+.chip {
+  width: 28px; height: 28px; border-radius: 9px;
+  border-color: transparent !important;
+}
+.sec-title { letter-spacing: 0; }
+
+/* ---------- casillas: lista agrupada con casilla propia ---------- */
+.check {
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--r-md);
+  transition: background .15s var(--ease);
+}
+:is(.check, .dv-check) input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none;
+  flex: none;
+  width: 16px; height: 16px;
+  margin: 1px 0 0;
+  border: 1.5px solid var(--line2);
+  border-radius: 5px;
+  background: var(--card) center / 12px 12px no-repeat;
+  cursor: pointer;
+  transition: background-color .15s var(--ease), border-color .15s var(--ease), box-shadow .15s var(--ease);
+}
+:is(.check, .dv-check):hover input[type="checkbox"]:not(:checked):not(:disabled) { border-color: var(--ac); }
+:is(.check, .dv-check) input[type="checkbox"]:checked {
+  background-color: var(--ac-deep);
+  background-image: var(--check-mark);
+  border-color: var(--ac-deep);
+}
+:is(.check, .dv-check) input[type="checkbox"]:focus-visible { box-shadow: 0 0 0 3px var(--ac-ring); }
+:is(.check, .dv-check) input[type="checkbox"]:disabled { cursor: not-allowed; }
+/* fila marcada: tinte suave del acento (Chrome 105+; en anteriores no pasa nada) */
+:is(.check, .dv-check):has(input:checked) { background: var(--ac-soft); }
+:is(.check, .dv-check):has(input:checked):hover { background: var(--ac-soft); filter: brightness(.985); }
+.check-txt { gap: 1px; }
+.check-txt b { font-weight: 650; }
+
+body.dark :is(.check, .dv-check) input[type="checkbox"]:checked { background-color: var(--ac); border-color: var(--ac); }
+
+/* ---------- interruptor ---------- */
+.switch {
+  width: 36px; height: 20px;
+  background: var(--line2);
+  transition: background .18s var(--ease), box-shadow .18s var(--ease);
+}
+.switch::after {
+  top: 2px; left: 2px; width: 16px; height: 16px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .3), 0 0 0 .5px rgba(15, 23, 42, .06);
+  transition: transform .18s var(--ease);
+}
+.switch:checked::after { transform: translateX(16px); }
+
+/* ---------- ayudas ⓘ: discretas hasta que se usan ---------- */
+.info-btn {
+  width: 16px; height: 16px;
+  border: 1px solid var(--line2);
+  background: transparent;
+  color: var(--mut);
+  font-size: 9.5px;
+  font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700;
+  opacity: .8;
+  transition: opacity .15s var(--ease), color .15s var(--ease), border-color .15s var(--ease), background .15s var(--ease);
+}
+.info-btn:hover { opacity: 1; transform: none; color: var(--ac-deep); border-color: var(--ac); background: var(--ac-soft); }
+.info-btn.on { opacity: 1; background: var(--ac-deep); border-color: var(--ac-deep); color: #fff; box-shadow: 0 0 0 3px var(--ac-ring); }
+body.dark .info-btn { background: transparent; color: var(--mut); border-color: var(--line2); }
+body.dark .info-btn:hover { color: var(--tx-strong); border-color: var(--ac); background: var(--ac-soft); }
+body.dark .info-btn.on { background: var(--ac); color: #0b1220; border-color: var(--ac); }
+/* la ⓘ de una fila de casilla vive DENTRO de la fila (antes quedaba fuera
+   y descuadraba el recuadro tintado de la casilla marcada) */
+.check-line { position: relative; gap: 0; }
+.check-line .check { padding-right: 34px; }
+.check-line > .info-btn { position: absolute; top: 9px; right: 10px; margin: 0; }
+.info-pop { border-left-color: var(--ac, #10b981); border-radius: 12px; }
+
+/* ---------- botones ---------- */
+.btn { border-radius: var(--r-md); }
+.btn.primary {
+  background: var(--ac-deep);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0));
+  border-color: transparent;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .2), 0 6px 16px -6px var(--ac-deep) !important;
+  letter-spacing: .1px;
+}
+.btn.primary:hover { filter: brightness(1.07); transform: translateY(-1px); }
+.btn.primary:active { transform: translateY(0); filter: brightness(.95); }
+.btn:disabled, .btn.primary:disabled { transform: none; filter: saturate(.7); }
+
+/* ---------- teclas ---------- */
+kbd {
+  display: inline-block;
+  min-width: 18px; text-align: center;
+  padding: 1px 5px;
+  border-radius: 5px;
+  border: 1px solid var(--line2); border-bottom-width: 2px;
+  background: var(--card);
+  font-size: 10px; line-height: 1.35;
+  box-shadow: none;
+}
+
+/* ---------- barras de desplazamiento finas ---------- */
+* { scrollbar-width: thin; scrollbar-color: var(--line2) transparent; }
+
+/* ---------- toast ---------- */
+.toast { border-radius: 12px; border-left-width: 3px; backdrop-filter: blur(6px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ---------- chips de sección legibles en oscuro ---------- */
+body.dark .chip-mint  { color: #6ee7b7; background: rgba(16, 185, 129, .16); }
+body.dark .chip-blue  { color: #7dd3fc; background: rgba(14, 165, 233, .16); }
+body.dark .chip-lav   { color: #c4b5fd; background: rgba(139, 92, 246, .18); }
+body.dark .chip-pink  { color: #f9a8d4; background: rgba(236, 72, 153, .16); }
+body.dark .chip-amber { color: #fcd34d; background: rgba(245, 158, 11, .16); }
+
+/* v1.11 — oscuro: los tonos «-deep» (texto sobre tinte) se aclaran para que
+   etiquetas, enlaces y cifras se lean; el botón primario conserva su relleno */
+body.dark {
+  --sky-deep: #7dd3fc; --vio-deep: #c4b5fd; --pink-deep: #f9a8d4;
+  --amber-deep: #fcd34d;
+}
+body.dark .b-active { color: #6ee7b7; }
+body.dark .tm-btn.primary { background: linear-gradient(135deg, #7c3aed, #5b21b6); border-color: #7c3aed; color: #fff; }
+body.dark .btn.mini.danger, body.dark .ri-action:hover { color: #fda4af; }

@@ -1,0 +1,20 @@
+{
+  "extDescription": {
+    "message": "Limpia caché, cookies y service workers de un solo sitio o de todo localhost. Para desarrolladores web, con auto-refresh y DevTools."
+  },
+  "actionTitle": {
+    "message": "Tab Cache Cleaner · limpiar caché de este sitio"
+  },
+  "cmdClean": {
+    "message": "Limpiar caché y datos del sitio de la pestaña activa + recargar en duro"
+  },
+  "cmdReload": {
+    "message": "Refrescar todas las pestañas del navegador"
+  },
+  "cmdManager": {
+    "message": "Abrir el Administrador de pestañas (RAM, pausa, duplicadas)"
+  },
+  "cmdPause": {
+    "message": "Pausar las pestañas inactivas para liberar RAM"
+  }
+}

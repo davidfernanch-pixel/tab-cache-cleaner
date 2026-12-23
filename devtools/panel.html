@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cache Cleaner</title>
+  <link rel="stylesheet" href="panel.css" />
+  <link rel="stylesheet" href="../ui.css" />
+</head>
+<body>
+  <header class="dv-head">
+    <img src="../icons/icon16.png" alt="" />
+    <div class="dv-head-txt">
+      <b>Cache Cleaner</b>
+      <span>limpia el cach&eacute; del sitio inspeccionado, sin salir del inspector</span>
+    </div>
+  </header>
+
+  <div class="dv-origin-row">
+    <span class="dv-lbl">Origen</span>
+    <code id="dv-origin">&hellip;</code>
+  </div>
+
+  <label class="dv-check">
+    <input type="checkbox" id="dv-cache" checked />
+    <span class="dv-check-txt"><b>Cach&eacute; HTTP</b><em>lo que ves en la pesta&ntilde;a Network</em></span>
+  </label>
+  <label class="dv-check">
+    <input type="checkbox" id="dv-cs" checked />
+    <span class="dv-check-txt"><b>Cache Storage</b><em>Cache API: assets offline de PWA y apps modernas</em></span>
+  </label>
+  <label class="dv-check">
+    <input type="checkbox" id="dv-cookies" />
+    <span class="dv-check-txt"><b>Cookies</b><em>ojo: cierra tu sesi&oacute;n en el sitio</em></span>
+  </label>
+  <label class="dv-check">
+    <input type="checkbox" id="dv-hard" checked />
+    <span class="dv-check-txt"><b>Recargar en duro</b><em>recarga la pesta&ntilde;a ignorando la cach&eacute; (como Ctrl+Shift+R)</em></span>
+  </label>
+
+  <button id="btn-dv-clean" class="dv-btn">Limpiar este sitio</button>
+  <div id="dv-result" class="dv-result" role="status"></div>
+
+  <p class="dv-foot">
+    Mismo motor que el popup (perfiles, historial y estad&iacute;sticas incluidos). Si el origen
+    tiene un perfil guardado, aqu&iacute; mandan las casillas de arriba.
+  </p>
+
+  <script src="../i18n.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

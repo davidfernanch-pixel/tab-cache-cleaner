@@ -1,0 +1,20 @@
+{
+  "extDescription": {
+    "message": "Clear cache, cookies and service workers for one site or all of localhost. Built for web developers, with auto-refresh and DevTools."
+  },
+  "actionTitle": {
+    "message": "Tab Cache Cleaner · clear this site's cache"
+  },
+  "cmdClean": {
+    "message": "Clear the active tab's site cache and data + hard reload"
+  },
+  "cmdReload": {
+    "message": "Refresh every tab in the browser"
+  },
+  "cmdManager": {
+    "message": "Open the Tab manager (RAM, suspend, duplicates)"
+  },
+  "cmdPause": {
+    "message": "Suspend inactive tabs to free RAM"
+  }
+}

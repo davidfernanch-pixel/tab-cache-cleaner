@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tab Cache Cleaner</title>
+  <link rel="stylesheet" href="popup.css" />
+  <link rel="stylesheet" href="../info.css" />
+  <link rel="stylesheet" href="../ui.css" />
+</head>
+<body>
+  <!-- ============ Cabecera ============ -->
+  <header class="head">
+    <img src="../icons/icon32.png" class="logo" alt="logo" />
+    <div class="head-txt">
+      <h1>Tab Cache Cleaner</h1>
+      <span class="sub">limpieza quir&uacute;rgica de cach&eacute;</span>
+    </div>
+    <button id="btn-view-tabs" class="icon-btn"
+            title="Administrador de pesta&ntilde;as: RAM estimada, pausar para liberar memoria, duplicadas&hellip; (tambi&eacute;n Alt+T)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="5" rx="1.5" />
+        <rect x="3" y="12" width="18" height="5" rx="1.5" />
+        <path d="M7 6.5h.01" />
+        <path d="M7 14.5h.01" />
+      </svg>
+    </button>
+    <button id="btn-open-settings" class="icon-btn"
+            title="Ajustes: tema de color, historial, comportamiento, copia de seguridad...">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3" />
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+      </svg>
+    </button>
+    <button id="btn-open-options" class="icon-btn"
+            title="Abrir el Centro de control en una pesta&ntilde;a completa: m&aacute;s opciones, perfiles, historial y explicaciones de todo">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 3h6v6" />
+        <path d="M10 14 21 3" />
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+      </svg>
+    </button>
+  </header>
+
+  <!-- ============ Vista principal (limpieza) ============ -->
+  <div id="view-main">
+  <!-- ============ Limpieza por sitio ============ -->
+  <section class="card">
+    <div class="sec-head">
+      <span class="chip chip-mint">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19.5 3 12 10.5" />
+          <path d="M16.5 3.8 20.2 7.5" />
+          <path d="M10.2 12.3 5 14l-1.5 1.5 5 5L10 19l1.7-5.2" />
+          <path d="M3.5 15.5 8.5 20.5" />
+        </svg>
+      </span>
+      <div class="sec-txt">
+        <div class="sec-title">Sitio a limpiar
+          <button class="info-btn" type="button" aria-label="M&aacute;s informaci&oacute;n sobre los comodines de dominio"
+                  data-info-title="Comodines de dominio"
+                  data-info="Escribe localhost:* para limpiar todos los puertos de localhost que tienes abiertos ahora mismo, o *.midominio.com para el dominio y sus subdominios. El patr&oacute;n se resuelve contra las pesta&ntilde;as abiertas: solo se limpia lo que coincide, nunca m&aacute;s.">i</button>
+        </div>
+        <div class="sec-desc">Solo se borra lo de esta web; el resto del navegador queda intacto.</div>
+      </div>
+    </div>
+
+    <div class="site-row">
+      <img id="favicon" class="favicon hidden" alt="" />
+      <input id="origin" class="origin-input" type="text" spellcheck="false"
+             placeholder="http://localhost:3000 &middot; o localhost:*" />
+    </div>
+    <div id="site-note" class="site-note hidden"></div>
+    <div id="preset-chip" class="preset-chip hidden">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 6 9 17l-5-5" />
+      </svg>
+      Perfil guardado aplicado
+    </div>
+
+    <div class="checks">
+      <label class="check">
+        <input type="checkbox" id="opt-cache" />
+        <span class="check-txt"><b>Cach&eacute; HTTP</b>
+          <em>Im&aacute;genes, JS y CSS que Chrome guard&oacute; para cargar m&aacute;s r&aacute;pido</em></span>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="opt-cacheStorage" />
+        <span class="check-txt"><b>Cache Storage</b>
+          <em>Assets offline de PWA y apps modernas (Cache API)</em></span>
+      </label>
+      <div class="check-line">
+        <label class="check">
+          <input type="checkbox" id="opt-cookies" />
+          <span class="check-txt"><b>Cookies</b>
+            <em>Ojo: cierra tu sesi&oacute;n en el sitio</em></span>
+        </label>
+        <button class="info-btn" type="button" aria-label="M&aacute;s informaci&oacute;n sobre las cookies"
+                data-info-title="Cookies"
+                data-info="Al borrarlas cierras sesi&oacute;n en ese sitio. Adem&aacute;s Chrome las limpia para todo el dominio registrable: en localhost afecta a todos los puertos y en midominio.com incluye sus subdominios. Si solo quieres refrescar c&oacute;digo, d&eacute;jala sin marcar.">i</button>
+      </div>
+      <label class="check">
+        <input type="checkbox" id="opt-localData" />
+        <span class="check-txt"><b>localStorage + IndexedDB</b>
+          <em>Estado y datos que la app guarda en tu navegador</em></span>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="opt-serviceWorkers" />
+        <span class="check-txt"><b>Service Workers</b>
+          <em>Quita SW viejos que sirven c&oacute;digo antiguo</em></span>
+      </label>
+    </div>
+
+    <div class="check-line">
+      <label class="check hard">
+        <input type="checkbox" id="opt-hardReload" />
+        <span class="check-txt"><b>Recargar en duro despu&eacute;s</b>
+          <em>La pesta&ntilde;a se recarga ignorando la cach&eacute; (como Ctrl+Shift+R)</em></span>
+      </label>
+      <button class="info-btn" type="button" aria-label="M&aacute;s informaci&oacute;n sobre la recarga en duro"
+              data-info-title="Recarga en duro (hard reload)"
+              data-info="Tras limpiar, la pesta&ntilde;a se recarga con bypass de cach&eacute; HTTP: todos los recursos se revalidan contra el servidor y ves siempre la versi&oacute;n nueva. Si lo desactivas, la extensi&oacute;n limpia pero no toca la pesta&ntilde;a.">i</button>
+    </div>
+
+    <button id="btn-clean" class="btn primary">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19.5 3 12 10.5" />
+        <path d="M16.5 3.8 20.2 7.5" />
+        <path d="M10.2 12.3 5 14l-1.5 1.5 5 5L10 19l1.7-5.2" />
+        <path d="M3.5 15.5 8.5 20.5" />
+      </svg>
+      Limpiar este sitio
+    </button>
+  </section>
+
+  <!-- ============ Pestañas ============ -->
+  <section class="card">
+    <div class="sec-head">
+      <span class="chip chip-lav">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <rect x="3" y="4" width="8" height="7" rx="1" />
+          <rect x="13" y="4" width="8" height="7" rx="1" />
+          <rect x="3" y="13" width="8" height="7" rx="1" />
+          <rect x="13" y="13" width="8" height="7" rx="1" />
+        </svg>
+      </span>
+      <div class="sec-txt">
+        <div class="sec-title">Pesta&ntilde;as</div>
+        <div class="sec-desc">Utilidades de recarga para no perder el flujo de trabajo.</div>
+      </div>
+    </div>
+
+    <div class="mini-grid">
+      <button id="btn-hard" class="mini-card">
+        <span class="mc-title">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.6-6.4" />
+            <path d="M21 3v6h-6" />
+          </svg>
+          Hard reload
+        </span>
+        <span class="mc-desc">Recarga esta pesta&ntilde;a sin usar cach&eacute;</span>
+      </button>
+      <button id="btn-reload-all" class="mini-card">
+        <span class="mc-title">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <rect x="3" y="4" width="8" height="7" rx="1" />
+            <rect x="13" y="4" width="8" height="7" rx="1" />
+            <rect x="3" y="13" width="8" height="7" rx="1" />
+            <rect x="13" y="13" width="8" height="7" rx="1" />
+          </svg>
+          Refrescar todas
+        </span>
+        <span class="mc-desc">Todas las pesta&ntilde;as, en todas las ventanas</span>
+      </button>
+    </div>
+    <div class="btn-row">
+      <button id="btn-reload-win" class="btn mini">Solo esta ventana</button>
+      <span id="reload-info" class="mini-info"></span>
+    </div>
+
+    <div class="auto">
+      <label class="switch-row" for="auto-toggle">
+        <span class="switch-txt"><b>Auto-refresh
+            <button class="info-btn" type="button" aria-label="M&aacute;s informaci&oacute;n sobre el auto-refresh"
+                    data-info-title="Auto-refresh"
+                    data-info="Recarga esta pesta&ntilde;a cada X segundos. Sigue activo al cerrar el popup (el icono muestra el badge azul AR), se re-arma solo tras cada recarga y se apaga solo si cierras la pesta&ntilde;a. El intervalo inicial se elige en Configuraci&oacute;n.">i</button></b>
+          <em>Recarga esta pesta&ntilde;a cada X segundos; sigue activo al cerrar el popup</em></span>
+        <input type="checkbox" id="auto-toggle" class="switch" />
+      </label>
+      <div id="auto-opts" class="auto-opts hidden">
+        <span>recargar cada</span>
+        <select id="auto-interval">
+          <option value="5000">5 s</option>
+          <option value="10000" selected>10 s</option>
+          <option value="15000">15 s</option>
+          <option value="30000">30 s</option>
+          <option value="60000">60 s</option>
+          <option value="custom">Libre&hellip;</option>
+        </select>
+        <input id="auto-custom" type="number" min="1" max="600" step="1"
+               class="auto-custom hidden" placeholder="seg"
+               aria-label="Intervalo libre en segundos (1 a 600)" />
+      </div>
+      <label class="check auto-clean-line">
+        <input type="checkbox" id="auto-clean-chk" />
+        <span class="check-txt"><b>Limpiar cach&eacute; antes de cada recarga
+            <button class="info-btn" type="button" aria-label="M&aacute;s informaci&oacute;n sobre limpiar al guardar"
+                    data-info-title="Limpiar al guardar (v1.8)"
+                    data-info="Con el auto-refresh activo, justo antes de cada recarga se purga la cach&eacute; HTTP y el Cache Storage del sitio: la p&aacute;gina se reconstruye desde cero, como al guardar en tu editor (ciclo HMR). Nunca borra cookies, localStorage ni Service Workers, as&iacute; que tu sesi&oacute;n queda intacta. Las purgas autom&aacute;ticas no llenan el historial ni las estad&iacute;sticas.">i</button></b>
+          <em>Modo HMR: purga cach&eacute; HTTP + Cache Storage justo antes de que la pesta&ntilde;a se recargue sola</em></span>
+      </label>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span><kbd>Alt</kbd>+<kbd>C</kbd> limpiar &middot; <kbd>Alt</kbd>+<kbd>R</kbd> refrescar<br />
+    <kbd>Alt</kbd>+<kbd>T</kbd> pesta&ntilde;as &middot; <kbd>Alt</kbd>+<kbd>P</kbd> pausar inactivas</span>
+    <span class="foot-links">
+      <button id="foot-shortcuts" class="link-btn">Atajos &rarr;</button>
+      <button id="foot-options" class="link-btn">Centro de control &rarr;</button>
+    </span>
+  </footer>
+  </div>
+
+  <!-- ============ Vista: Administrador de pestañas ============ -->
+  <section id="view-manager" class="hidden">
+    <div class="tm-head">
+      <button id="btn-back-main" class="icon-btn" title="Volver a la limpieza">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18 9 12l6-6" />
+        </svg>
+      </button>
+      <div class="tm-head-txt">
+        <b>Administrador de pesta&ntilde;as</b>
+        <span>Todas las ventanas &middot; RAM aproximada &middot; se actualiza solo</span>
+      </div>
+      <button id="tm-open-full" class="icon-btn"
+              title="Abrir a pantalla completa en el Centro de control (m&aacute;s ajustes: pausa autom&aacute;tica, lista blanca)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 3h6v6" />
+          <path d="M10 14 21 3" />
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+        </svg>
+      </button>
+    </div>
+    <div id="tabman-mount"></div>
+  </section>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="../i18n.js"></script>
+  <script src="../info.js"></script>
+  <script src="../pause-core.js"></script>
+  <script src="../tabs-manager.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

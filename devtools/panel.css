@@ -1,0 +1,156 @@
+/* ============================================================
+   Tab Cache Cleaner v1.8 — Panel de DevTools
+   Estilo «luz y sombra» compacto, con variante oscura que
+   sigue al tema del inspector (chrome.devtools.panels.themeName).
+   ============================================================ */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f4f6fa;
+  --card: #ffffff;
+  --line: #e2e8f0;
+  --tx: #334155;
+  --tx-strong: #0f172a;
+  --mut: #5c6b7c;
+  --ok: #059669;
+  --err: #dc2626;
+  --emerald: #10b981;
+  --emerald-dark: #059669;
+  /* v1.10: variables que usa la capa común ../ui.css */
+  --ac: #10b981;
+  --ac-deep: #047857;
+  --line2: #cbd5e1;
+  --card2: #f8fafc;
+}
+
+body.dark {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --line: #334155;
+  --tx: #cbd5e1;
+  --tx-strong: #f1f5f9;
+  --mut: #94a3b8;
+  --line2: #475569;
+  --card2: #172033;
+}
+
+body {
+  font: 12.5px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--tx);
+  padding: 10px 12px 14px;
+}
+
+/* Cabecera */
+.dv-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 9px;
+  margin-bottom: 9px;
+  border-bottom: 1px solid var(--line);
+}
+.dv-head img { width: 16px; height: 16px; border-radius: 4px; }
+.dv-head-txt { display: flex; flex-direction: column; min-width: 0; }
+.dv-head-txt b { color: var(--tx-strong); font-size: 12.5px; }
+.dv-head-txt span { color: var(--mut); font-size: 10.5px; }
+
+/* Origen */
+.dv-origin-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+.dv-lbl {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mut);
+  white-space: nowrap;
+}
+#dv-origin {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--tx-strong);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 5px 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+#dv-origin.bad { color: var(--err); font-weight: 500; }
+
+/* Casillas */
+.dv-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  cursor: pointer;
+  user-select: none;
+}
+.dv-check:hover { background: rgba(15, 23, 42, 0.045); }
+body.dark .dv-check:hover { background: rgba(148, 163, 184, 0.09); }
+.dv-check input { margin-top: 2px; accent-color: var(--emerald-dark); }
+.dv-check-txt { display: flex; flex-direction: column; }
+.dv-check-txt b { font-size: 12px; color: var(--tx-strong); }
+.dv-check-txt em { font-style: normal; font-size: 11px; color: var(--mut); }
+
+/* Botón */
+.dv-btn {
+  width: 100%;
+  margin-top: 9px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ac-deep) linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0));
+  color: #fff;
+  font: 700 12.5px/1.2 system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .2), 0 6px 16px -6px var(--ac-deep);
+  transition: filter .15s ease, transform .15s ease;
+}
+.dv-btn:hover { filter: brightness(1.05); }
+.dv-btn:active { transform: translateY(1px); }
+.dv-btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+/* Resultado */
+.dv-result {
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.45;
+  border-radius: 8px;
+  padding: 7px 9px;
+  display: none;
+}
+.dv-result.ok {
+  display: block;
+  color: var(--ok);
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+.dv-result.err {
+  display: block;
+  color: var(--err);
+  background: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.35);
+}
+
+/* Pie */
+.dv-foot {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 10.5px;
+  color: var(--mut);
+}
+.dv-check + .dv-check { margin-top: 3px; } /* v1.10: las filas marcadas no se pegan */
